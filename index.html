@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshita's Web Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lock-overlay" class="lock-page">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1>Private Space</h1>
+      <p class="lock-hint">Hint: Our special date or inside nickname 💖</p>
+
+      <form id="lock-form">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Enter secret password..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Unlock ✨</button>
+      </form>
+
+      <p id="error-msg" class="error-msg"></p>
+    </div>
+  </div>
+    <div id="main-site" style="display: none;">
+    <div id="floating-bg"></div>
+    <div id="sticker-layer"></div>
+    <main>
+        <div id="floating-bg"></div>
+        <div id="sticker-layer"></div>
+        <div class="hero-container">
+        <section id="hero">
+            <h1>Harshita</h1>
+            <p class="typewriter-box">
+            <span id="typewriter-text"></span><span class="cursor">|</span></p>
+        </section>
+
+        <div class="hero-img">
+            <img src="IMG_4290.jpg" alt="My Photo">
+        </div>
+        </div>
+        <section id="aboutme">
+            <h2>About Me</h2>
+            <p>Hi, my name is Harshita Chhalani, and I am the sweet, sexy, cutie, and endlessly loving girlfriend of Bhavin Vichhi—who, by the way, is officially the BEST boyfriend in the entire world. <br><br>
+            And no, I’m not just saying that because he’s spoiled me with endless affection, laughs, and late-night conversations (though that definitely helps). I bring the charm, the warmth, and just the right amount of sass to keep him completely obsessed with me, while he matches my energy with the kind of care, patience, and effort that makes every single day feel effortless. Honestly, I’m pretty much the full package, and he’s the lucky guy who gets to call me his—though if you ask me, I’m the real winner here for having a boyfriend as unmatched as Bhavin.</p>
+        </section>
+        <section id="gallery">
+            <h2>Here are my boyfriend's best pick of me..</h2>
+            <div class="aboutme-container">
+                <img src="464ACEFF-E922-402E-907F-ADC8E77689E9.jpg" alt="My photo 1">
+                <img src="CE6A385C-ED65-4B04-8FCD-445D0863982D.jpg" alt="My photo 2">
+                <img src="3DE02C4A-3885-4238-B681-1C709F4D80DF.jpg" alt="My photo 3">
+                <img src="E4B42C5A-338C-4096-939F-A2962055101E.jpg" alt="My photo 4">
+                <img src="085D8A2C-B3DD-47F9-AA7D-83BCD0E8E678.jpg" alt="My photo 5">
+
+                <img src="IMG_5989.JPG" alt="My photo 6">
+                <img src="IMG_5153.jpg" alt="My photo 7">
+                <img src="IMG_5004.PNG" alt="My photo 8">
+                <img src="IMG_5006.PNG" alt="My photo 9">
+                <img src="B2DE8039-3792-4143-AA37-A28FBCB0EFD8.JPG" alt="My photo 10">
+            </div>
+        </section>
+        <section id="wid">
+            <h2>So What Do I Actually Do ?</h2>
+            <p>I am an independent woman. I have my own life, my own routine, and I do what I want to do without waiting around for anyone’s permission. Haha, jokes on him—if he ever thought he was going to be the boss of me, he was seriously mistaken. I’ve got my own ambitions, my own chaotic schedule, and a level of stubbornness that keeps me completely in charge of my own world. <br> <br>
+            Yet, somehow, I also find myself effortlessly taking care of all the needs of my boyfriend. Whether it’s reminding him to eat properly, listening to him rant after a long day, hyping him up when he’s stressed, or just knowing exactly what he needs before he even says it out loud, I’ve got him covered. He might act tough, but we both know who is actually keeping things running smoothly. Together, we balance each other out—my chaos with his calm, my independence with our teamwork—and honestly, we make a pretty unbeatable couple. <br> <br>
+            <br>Oh wait. Let me correct that. A pretty unbeatable LONG DISTANCE couple. <br><br>
+            Huhhhh, me is sad. Because as great as we are together, "together" right now means staring at a glowing screen, counting down the days on a calendar, and sending virtual hugs instead of real ones. It’s all cute and romantic until I actually want to steal his hoodie, annoy him in person, or just sit next to him without a Wi-Fi connection deciding whether our conversation freezes mid-sentence. Being an independent woman is great and all, until you realize you can conquer the whole world on your own, except the literal miles keeping you away from your favorite person. So yes, I’m strong, I’m thriving, I’m completely in control… and I am also currently smiling because I miss him way too much.
+        </p>
+        </section>
+        <section id="time-counter">
+  <h2>Tolerating eachother for 😭</h2>
+  <p class="single-line-counter">
+    <span id="months">0</span> Months •
+    <span id="days">0</span> Days •
+    <span id="hours">0</span> Hours •
+    <span id="seconds">0</span> Seconds
+  </p>
+        </section>
+    </main>
+    <footer id="contact">
+        <div class="footer-content">
+            <p>Oooouuukayy, I do not see any reason why anyone would even remotely try and contact her. So you can reach out at</p>
+        <p><a href="mailto:you@example.com">bhavinvichhi07@gmail.com</a></p>
+        <br><br>
+        <p class="copyright">&copy; 2026 Bhavin Vichhi. All rights reserved.</p>
+    </div>
+  </footer>
+
+    <script>
+    const SECRET_PASSWORD = 'hahaha'; // Change this to your secret password
+
+    document.getElementById('lock-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('password-input');
+      const errorMsg = document.getElementById('error-msg');
+      const lockCard = document.querySelector('.lock-card');
+
+      if (inputEl.value.trim().toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
+        document.getElementById('lock-overlay').style.display = 'none';
+        document.getElementById('main-site').style.display = 'block';
+        if (typeof placeRandomStickers === 'function') placeRandomStickers();
+      } else {
+        errorMsg.textContent = 'Wrong password! Try again 🙈';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+        inputEl.value = '';
+      }
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
